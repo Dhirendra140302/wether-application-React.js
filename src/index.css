@@ -1,0 +1,162 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* App container */
+.app {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Day theme */
+.app.day {
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+}
+
+/* Night theme */
+.app.night {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+/* Weather Card */
+.weather-card {
+  position: relative;
+  width: 320px;
+  padding: 25px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  color: #fff;
+}
+
+/* Title */
+.weather-card h2 {
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+/* Input */
+.weather-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+/* Search Button */
+.search-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #ff9800;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-btn:hover {
+  background: #ffc107;
+}
+
+.search-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Error */
+.error {
+  margin-top: 10px;
+  color: #ffdada;
+  font-weight: bold;
+}
+
+/* Result */
+.result {
+  margin-top: 20px;
+}
+
+.result img {
+  width: 90px;
+}
+
+.temp {
+  font-size: 40px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.desc {
+  text-transform: capitalize;
+  margin-bottom: 8px;
+}
+
+/* 🌞🌙 Animated Theme Switch */
+.theme-switch {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+}
+
+.switch {
+  width: 70px;
+  height: 32px;
+  background: linear-gradient(135deg, #ffd54f, #ff9800);
+  border-radius: 20px;
+  position: relative;
+  transition: background 0.4s ease;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+}
+
+/* Night background */
+.switch.night {
+  background: linear-gradient(135deg, #2c5364, #0f2027);
+}
+
+/* Icons */
+.icon {
+  font-size: 14px;
+  z-index: 1;
+}
+
+.sun {
+  margin-right: auto;
+}
+
+.moon {
+  margin-left: auto;
+}
+
+/* Slider knob */
+.knob {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: #fff;
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.4s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Move knob on night */
+.switch.night .knob {
+  transform: translateX(38px);
+}
